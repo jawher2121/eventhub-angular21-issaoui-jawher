@@ -1,0 +1,13 @@
+<header>
+  <nav class="container" aria-label="Main">
+    <a routerLink="/events" class="brand"><img src="mark.svg" width="35" height="35" alt="">EventHub</a>
+    <div class="links">
+      <a routerLink="/events" routerLinkActive="active" ariaCurrentWhenActive="page">Explore</a>
+      <a routerLink="/about" routerLinkActive="active" ariaCurrentWhenActive="page">About</a>
+    </div>
+    <a class="saved" routerLink="/saved" routerLinkActive="active" ariaCurrentWhenActive="page"
+      [attr.aria-label]="'Saved events, ' + favorites.count()">
+      <svg lucideHeart></svg> <span>Saved</span> <b aria-live="polite">{{favorites.count()}}</b>
+    </a>
+  </nav>
+</header>

@@ -1,0 +1,6 @@
+main { min-height: calc(100vh - 232px); outline: none; }
+footer { margin-top: 70px; padding-block: 25px; border-top: 1px solid var(--line); display:flex; justify-content: space-between; color:var(--muted); font-size:14px; }
+footer button {font-weight:700}
+footer button:hover {color:var(--purple)}
+.skip {position:absolute; top:-100px; z-index:10; background:white; padding:12px}
+.skip:focus {top:0}

@@ -1,0 +1,20 @@
+header {border-bottom:1px solid #ebe9ed;background:#fff}
+nav,.brand,.links,.saved {display:flex;align-items:center}
+nav {height:78px;justify-content:space-between;position:relative}
+.brand {font-size:26px;font-weight:800;letter-spacing:-1.4px;gap:8px}
+.links {gap:36px;position:absolute;left:50%;transform:translateX(-50%);height:100%;font-size:15px;font-weight:650;color:#635f70}
+.links a {position:relative;display:grid;place-items:center;height:100%}
+.links a.active::after {content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;border-radius:3px;background:var(--purple)}
+.links a:hover,.active,.saved:hover {color:var(--purple)}
+.saved {gap:9px;padding:9px 13px 9px 17px;font-size:14px;font-weight:700;border:1px solid var(--line);border-radius:50px}
+.saved:hover,.saved.active {background:var(--lilac);border-color:#dcd2ff}
+.saved b {background:#eee9ff;color:var(--purple);font-size:12px;border-radius:50px;min-width:23px;padding:3px 6px;text-align:center}
+@media(max-width:650px){
+  nav {height:66px}
+  .brand {font-size:21px;gap:5px;letter-spacing:-1px}
+  .brand img {width:27px;height:27px}
+  .links {position:static;transform:none;gap:16px;font-size:13px}
+  .saved {padding:6px;gap:4px;border:none}
+  .saved span {display:none}
+}
+@media(max-width:360px){.links{gap:10px}.saved b{min-width:18px;padding:2px}}
