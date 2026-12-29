@@ -17,7 +17,7 @@ Open [the catalog](http://localhost:4200/events). To use another port, run `npm 
 
 | Command | Result |
 | --- | --- |
-| `npm test -- --watch=false` | Runs the seven tests once with Vitest and jsdom. |
+| `npm test -- --watch=false` | Runs all 11 tests once with Vitest and jsdom. |
 | `npm run build` | Writes the production site to `dist/eventhub-jawher-issaoui/browser/`. |
 
 The app runs entirely in the browser. It requires no API, database, login or environment variables. Fonts, icons and artwork are served locally. If deployed to a static host, redirect requests for unknown paths to `index.html` so Angular can resolve deep links.
@@ -31,6 +31,7 @@ The app runs entirely in the browser. It requires no API, database, login or env
 | `EventList` | Initializes a Signal from the local event array. A computed Signal combines the selected category, text query, saved status and order before rendering the cards. |
 | `EventCard` | Receives an event and favorite status through `input()`. The heart emits the event ID through `output()`, while the title links to its details. |
 | `EventDetails` | Receives the route ID through `withComponentInputBinding()` and displays the matching event or a missing-event message. |
+| `EventRegistration` | Opens a registration demo for the selected event, validates sample contact details and updates the ticket total. |
 | `About` | Introduces the student association’s guide and loads on demand with `loadComponent()`. |
 | `NotFound` | Provides a way back to the catalog for unmatched URLs. |
 
@@ -42,6 +43,14 @@ The app runs entirely in the browser. It requires no API, database, login or env
 - When a card emits an ID, the parent calls `FavoritesService.toggle()`. The service calls `update()` with a new Set, so the computed count and saved list refresh together. The details page uses the same service.
 - Saved IDs persist under `eventhub.saved.v1` in localStorage for this browser and origin. If storage is blocked, saved events remain available until the page reloads. Switching host or port starts a separate list.
 
+### Angular forms
+
+The catalog uses a **template-driven form** for a single search field. In [event-list.html](src/app/pages/event-list/event-list.html), `name="query"` registers the input with the form and `[(ngModel)]="searchQuery"` binds the field to a writable Signal. Typing updates the computed results. Resetting the Signal clears the field. The component imports `FormsModule`.
+
+The registration demo uses **Reactive Forms** for multiple fields with validation. [EventRegistration](src/app/components/event-registration/event-registration.ts) defines the `FormGroup`, its three `FormControl` instances and their validators. The [template](src/app/components/event-registration/event-registration.html) connects them using `[formGroup]` and `formControlName`. Invalid fields show feedback after blur, and submission stays disabled until the form is valid.
+
+The ticket control emits each selection through the `valueChanges` Observable. `toSignal()` exposes the current quantity to `computed()`, which multiplies it by the event price. Closing the dialog clears all fields. The app never transmits or persists registration details, reserves seats or sends email.
+
 ## Live demonstration
 
 | Action | Expected result |
@@ -52,6 +61,9 @@ The app runs entirely in the browser. It requires no API, database, login or env
 | Sort by Latest first | A Sky Full of Signals moves to the top. |
 | Save two events and refresh | The Saved counter stays at two. Open `/saved` and remove one. The card disappears and the count drops to one. |
 | Click the Pottery & Clay Studio title | `/events/2` shows the time, venue, host, 25 TND price and description. Its heart updates the header count. |
+| Open **Registration demo**. Enter **Alex Chen** for Name and **abc** for Email, then move focus to Tickets. | The email error appears and **Submit demo** stays disabled. |
+| Correct the email to **alex@example.com** and select two tickets. | The total becomes 50 TND. Submit the demo, click Done and reopen it to see the cleared fields. |
+| Open **Registration demo** for Rooftop Sessions. | The total stays Free for all ticket quantities. |
 | Open `/events/999`, then `/missing` | The first URL displays an unavailable event. The second displays the 404 page. |
 | Reload `/events` and open DevTools → Network → JS | Clear the log, click About and look for the new JavaScript chunk. Return to Explore and click About again. The loaded page code is reused. |
 | Switch to a phone viewport | Cards stack into one column. Search, filters, sorting, details and saved events remain accessible. |

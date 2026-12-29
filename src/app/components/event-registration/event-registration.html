@@ -1,0 +1,72 @@
+<button type="button" class="primary" aria-haspopup="dialog" (click)="registration.showModal()">
+  <svg lucideTicket></svg> Registration demo
+</button>
+
+<dialog #registration aria-labelledby="registration-title" (close)="reset()">
+  <header>
+    <span class="category">Registration demo</span>
+    <button type="button" aria-label="Close registration" (click)="registration.close()">
+      <svg lucideX></svg>
+    </button>
+  </header>
+  <h2 id="registration-title">{{ event().title }}</h2>
+  @if (completed()) {
+    <div class="confirmation" role="status">
+      <svg lucideCheck></svg>
+      <h3>Demo complete</h3>
+      <p>Your details passed validation. No seats were booked and no email was sent.</p>
+    </div>
+    <button class="primary" type="button" (click)="registration.close()">Done</button>
+  } @else {
+    <p>Use sample details. This demo runs in your browser and never sends your information.</p>
+    <form [formGroup]="form" (ngSubmit)="submit()" autocomplete="off">
+      <div>
+        <label for="attendee-name">Name</label>
+        <input
+          id="attendee-name"
+          formControlName="name"
+          placeholder="Alex Chen"
+          required
+          [attr.aria-invalid]="controls.name.touched && controls.name.invalid"
+          aria-describedby="name-error"
+        />
+        <span class="error" id="name-error" aria-live="polite">
+          @if (controls.name.touched && controls.name.invalid) {
+            Enter a name with 2 to 80 characters, including at least two non-space characters.
+          }
+        </span>
+      </div>
+      <div>
+        <label for="attendee-email">Email</label>
+        <input
+          id="attendee-email"
+          type="email"
+          formControlName="email"
+          required
+          placeholder="alex@example.com"
+          [attr.aria-invalid]="controls.email.touched && controls.email.invalid"
+          aria-describedby="email-error"
+        />
+        <span class="error" id="email-error" aria-live="polite">
+          @if (controls.email.touched && controls.email.invalid) {
+            {{
+              controls.email.hasError('required')
+                ? 'Enter an email address.'
+                : 'Use a valid email such as alex@example.com.'
+            }}
+          }
+        </span>
+      </div>
+      <div class="summary">
+        <label for="tickets">Tickets</label>
+        <select id="tickets" formControlName="tickets">
+          @for (number of ticketOptions; track number) {
+            <option [ngValue]="number">{{ number }}</option>
+          }
+        </select>
+        <strong aria-live="polite">Total &nbsp; {{ total() ? total() + ' TND' : 'Free' }}</strong>
+      </div>
+      <button class="primary" type="submit" [disabled]="form.invalid">Submit demo</button>
+    </form>
+  }
+</dialog>

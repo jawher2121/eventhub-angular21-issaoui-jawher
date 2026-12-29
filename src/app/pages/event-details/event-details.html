@@ -30,6 +30,7 @@
           }
         </li>
       </ul>
+      <app-event-registration [event]="item" />
       <button
         class="primary"
         [class.active]="favorites.has(item.id)"

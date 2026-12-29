@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import {
   LucideDynamicIcon,
@@ -23,6 +24,7 @@ type Filter = Category | 'All';
 @Component({
   selector: 'app-event-list',
   imports: [
+    FormsModule,
     EventCard,
     RouterLink,
     LucideDynamicIcon,

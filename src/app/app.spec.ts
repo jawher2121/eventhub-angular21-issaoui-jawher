@@ -27,6 +27,20 @@ describe('EventHub', () => {
     expect(harness.routeNativeElement?.querySelectorAll('article')).toHaveLength(EVENTS.length);
   });
 
+  it('keeps the template-driven search field and the query Signal in sync', async () => {
+    const list = await harness.navigateByUrl('/events', EventList);
+    await harness.fixture.whenStable();
+    const search = harness.routeNativeElement!.querySelector<HTMLInputElement>('#search')!;
+    search.value = 'clay';
+    search.dispatchEvent(new Event('input'));
+    await harness.fixture.whenStable();
+    expect(list.searchQuery()).toBe('clay');
+    expect(list.filteredEvents().map((event) => event.id)).toEqual([2]);
+    list.reset();
+    await harness.fixture.whenStable();
+    expect(search.value).toBe('');
+  });
+
   it('combines filters, renders the empty block and resets the catalog', async () => {
     const page = await harness.navigateByUrl('/events', EventList);
     page.selectedCategory.set('Workshop');

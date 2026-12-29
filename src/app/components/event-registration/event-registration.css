@@ -1,0 +1,118 @@
+:host {
+  display: block;
+}
+.primary {
+  width: 100%;
+}
+dialog {
+  width: min(460px, 92vw);
+  max-height: 92dvh;
+  padding: clamp(20px, 4vw, 32px);
+  border: 0;
+  border-radius: 24px;
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 22px 80px #1e15342e;
+}
+dialog::backdrop {
+  background: #140f2a77;
+  backdrop-filter: blur(4px);
+}
+header,
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header {
+  justify-content: space-between;
+}
+header button {
+  width: 36px;
+  height: 36px;
+  background: #f6f5fa;
+  border-radius: 50%;
+}
+header button:hover {
+  background: var(--lilac);
+  color: var(--purple);
+}
+h2 {
+  font-size: clamp(26px, 4vw, 32px);
+  margin: 12px 0 9px;
+}
+p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+form {
+  display: grid;
+  gap: 18px;
+  margin-top: 22px;
+}
+label {
+  font-size: 14px;
+  font-weight: 700;
+}
+input,
+select {
+  border: 1px solid #cfcbdc;
+  border-radius: 11px;
+  background: white;
+  padding: 11px 13px;
+}
+input {
+  width: 100%;
+  margin-top: 6px;
+}
+input[aria-invalid='true'] {
+  border-color: #b41d4d;
+}
+.error {
+  display: block;
+  color: #a51b46;
+  font-size: 13px;
+}
+.error:not(:empty) {
+  padding-top: 5px;
+}
+.summary {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  flex-wrap: wrap;
+}
+.summary strong {
+  margin-left: auto;
+  font-size: 15px;
+}
+.primary:disabled {
+  background: #ebe8f4;
+  color: #655c77;
+  cursor: not-allowed;
+}
+.confirmation {
+  margin-block: 20px;
+  padding: 20px;
+  background: var(--lilac);
+  border-radius: 16px;
+}
+.confirmation svg {
+  color: var(--purple);
+  width: 28px;
+  height: 28px;
+}
+h3 {
+  margin: 8px 0;
+}
+@media (max-width: 380px) {
+  .summary {
+    gap: 8px;
+  }
+  .summary strong {
+    font-size: 14px;
+  }
+  select {
+    padding: 10px;
+  }
+}

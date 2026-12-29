@@ -9,11 +9,13 @@ import {
   LucideTicket,
 } from '@lucide/angular';
 import { EVENTS } from '../../data/events.data';
+import { EventRegistration } from '../../components/event-registration/event-registration';
 import { FavoritesService } from '../../services/favorites.service';
 
 @Component({
   selector: 'app-event-details',
   imports: [
+    EventRegistration,
     RouterLink,
     CurrencyPipe,
     DatePipe,

@@ -8,7 +8,7 @@
       <h1>Discover <em>campus life.</em></h1>
       <p>Find workshops, talks and more around Tunis.</p>
     }
-    <div class="search">
+    <form class="search" role="search" aria-label="Event catalog">
       <svg lucideSearch></svg>
       <input
         #search
@@ -16,17 +16,21 @@
         type="search"
         placeholder="Search events, categories or places"
         aria-label="Search events, categories or places"
-        [value]="searchQuery()"
-        (input)="searchQuery.set(search.value)"
+        name="query"
+        [(ngModel)]="searchQuery"
       />
       @if (searchQuery()) {
-        <button aria-label="Clear search" (click)="searchQuery.set(''); search.focus()">
+        <button
+          type="button"
+          aria-label="Clear search"
+          (click)="searchQuery.set(''); search.focus()"
+        >
           <svg lucideX></svg>
         </button>
       } @else {
         <kbd aria-hidden="true">/</kbd>
       }
-    </div>
+    </form>
   </div>
 </section>
 <div class="toolbar">

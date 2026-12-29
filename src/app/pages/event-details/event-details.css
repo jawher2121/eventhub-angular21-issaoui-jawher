@@ -50,6 +50,13 @@ li svg {
 }
 button {
   width: 100%;
+  margin-top: 12px;
+  background: white;
+  color: var(--purple);
+  border: 1px solid #dcd2ff;
+}
+button:hover {
+  background: var(--lilac);
 }
 .active {
   background: var(--lilac);
