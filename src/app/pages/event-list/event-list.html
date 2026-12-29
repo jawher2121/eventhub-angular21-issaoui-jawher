@@ -1,0 +1,57 @@
+<section class="hero" [class.saved]="savedOnly">
+  <img src="images/campus.webp" alt="" fetchpriority="high">
+  <div class="intro">
+    @if(savedOnly) {
+      <h1>Your <em>saved events.</em></h1>
+      <p>Keep track of the events you want to attend.</p>
+    } @else {
+      <h1>Discover <em>campus life.</em></h1>
+      <p>Find workshops, talks and more around Tunis.</p>
+    }
+    <div class="search">
+      <svg lucideSearch></svg>
+      <input #search id="search" type="search" placeholder="Search events, categories or places"
+        aria-label="Search events, categories or places" [value]="searchQuery()" (input)="searchQuery.set(search.value)">
+      @if(searchQuery()) {
+        <button aria-label="Clear search" (click)="searchQuery.set('');search.focus()"><svg lucideX></svg></button>
+      } @else { <kbd aria-hidden="true">/</kbd> }
+    </div>
+  </div>
+</section>
+<div class="toolbar">
+  <div class="filters" role="group" aria-label="Filter by category">
+    @for (filter of filters; track filter.category) {
+      <button [attr.aria-pressed]="selectedCategory() === filter.category"
+        (click)="selectedCategory.set(filter.category)">
+        <svg [lucideIcon]="filter.icon"></svg>{{filter.label}}
+      </button>
+    }
+  </div>
+  <label class="sort">
+    <svg lucideArrowUpDown></svg>
+    <select aria-label="Sort events" #sort [value]="sortOrder()" (change)="sortOrder.set(sort.value)">
+      <option value="soonest">Soonest first</option>
+      <option value="latest">Latest first</option>
+      <option value="price">Lowest price</option>
+      <option value="title">Title A–Z</option>
+    </select>
+    <svg lucideChevronDown></svg>
+  </label>
+</div>
+<section class="grid" aria-label="Events">
+  @for(event of filteredEvents(); track event.id) {
+    <app-event-card [event]="event" [isFavorite]="favorites.has(event.id)" (favoriteToggle)="toggleFavorite($event)" />
+  } @empty {
+    <div class="message" role="status">
+      @if(savedOnly && !favorites.count()) {
+        <h2>No saved events yet</h2>
+        <p>Tap the heart on an event to save it here.</p>
+        <a routerLink="/events" class="primary">Explore events</a>
+      } @else {
+        <h2>No events available</h2>
+        <p>Try a different search or choose another category.</p>
+        <button class="primary" (click)="reset()">Reset filters</button>
+      }
+    </div>
+  }
+</section>

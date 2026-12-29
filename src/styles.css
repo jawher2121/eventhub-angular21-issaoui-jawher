@@ -33,3 +33,8 @@ svg {width:19px;height:19px;flex-shrink:0;vertical-align:middle}
 .message p {color:var(--muted);margin-bottom:10px}
 @media(max-width:650px){.container{width:92%}}
 @media(prefers-reduced-motion:reduce){* {transition:none!important;animation:none!important}}
+.category {display:inline-block;font-size:12px;font-weight:700;background:#eee8ff;color:#6432c6;border-radius:30px;padding:4px 11px}
+.category[data-category=Workshop] {background:#fff0d9;color:#9c4b03}
+.category[data-category=Sport] {background:#e1efff;color:#1456b4}
+.category[data-category=Competition] {background:#ffe6ef;color:#a92255}
+.category[data-category=Talk] {background:#def7ee;color:#006856}

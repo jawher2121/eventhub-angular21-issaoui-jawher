@@ -1,0 +1,27 @@
+@let item = event();
+<article>
+  <div class="cover">
+    <img [src]="item.imageUrl" alt="" width="828" height="462" [loading]="item.id < 4 ? 'eager' : 'lazy'">
+    <time [attr.datetime]="item.date">
+      <span>{{item.date | date:'MMM' | uppercase}}</span>
+      {{item.date | date:'dd'}}
+    </time>
+    <button (click)="favoriteToggle.emit(item.id)" [class.active]="isFavorite()" [attr.aria-pressed]="isFavorite()"
+      [attr.aria-label]="(isFavorite() ? 'Remove from favorites: ' : 'Add to favorites: ') + item.title">
+      <svg lucideHeart></svg>
+    </button>
+  </div>
+  <div class="body">
+    <div class="tags">
+      <span class="category" [attr.data-category]="item.category">{{item.category}}</span>
+      <strong [class.free]="!item.price">
+        @if (item.price === 0) {Free} @else { {{item.price | currency:'TND':'':'1.0-3'}} TND}
+      </strong>
+    </div>
+    <h2><a [routerLink]="['/events', item.id]" [attr.aria-label]="'View details: ' + item.title">
+      {{item.title}} <svg lucideArrowUpRight></svg>
+    </a></h2>
+    <p><svg lucideClock></svg>{{item.date | date:'EEEE, h:mm a'}}</p>
+    <p><svg lucideMapPin></svg>{{item.place}}</p>
+  </div>
+</article>
