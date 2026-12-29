@@ -1,6 +1,6 @@
-<a class="skip" href="#main">Skip to content</a>
+<button class="skip" (click)="main.focus()">Skip to content</button>
 <app-header />
-<main class="container" id="main" tabindex="-1"><router-outlet /></main>
+<main #main class="container" id="main" tabindex="-1"><router-outlet /></main>
 <footer class="container">
   <span>EventHub · Tunis</span>
   <button type="button" (click)="backToTop()">Back to top ↑</button>

@@ -5,10 +5,19 @@ import { LucideHeart, LucideArrowUpRight, LucideClock, LucideMapPin } from '@luc
 import { CampusEvent } from '../../models/event.model';
 
 @Component({
-  selector:'app-event-card',
-  imports:[RouterLink, DatePipe, CurrencyPipe, UpperCasePipe, LucideHeart, LucideArrowUpRight, LucideClock, LucideMapPin],
-  templateUrl:'./event-card.html',
-  styleUrl:'./event-card.css'
+  selector: 'app-event-card',
+  imports: [
+    RouterLink,
+    DatePipe,
+    CurrencyPipe,
+    UpperCasePipe,
+    LucideHeart,
+    LucideArrowUpRight,
+    LucideClock,
+    LucideMapPin,
+  ],
+  templateUrl: './event-card.html',
+  styleUrl: './event-card.css',
 })
 export class EventCard {
   readonly event = input.required<CampusEvent>();

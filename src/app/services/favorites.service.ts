@@ -3,7 +3,7 @@ import { EVENTS } from '../data/events.data';
 
 const key = 'eventhub.saved.v1';
 
-@Injectable({providedIn: 'root'})
+@Injectable({ providedIn: 'root' })
 export class FavoritesService {
   private readonly ids = signal(this.load());
   readonly count = computed(() => this.ids().size);
@@ -13,7 +13,7 @@ export class FavoritesService {
   }
 
   toggle(id: number) {
-    this.ids.update(current => {
+    this.ids.update((current) => {
       const next = new Set(current);
       if (next.has(id)) next.delete(id);
       else next.add(id);
@@ -30,7 +30,7 @@ export class FavoritesService {
     try {
       const saved: unknown = JSON.parse(localStorage.getItem(key) ?? '[]');
       if (Array.isArray(saved)) {
-        return new Set(EVENTS.map(event => event.id).filter(id => saved.includes(id)));
+        return new Set(EVENTS.map((event) => event.id).filter((id) => saved.includes(id)));
       }
     } catch {
       // Ignore unavailable storage or malformed data.

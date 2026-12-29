@@ -2,28 +2,49 @@
 @if (event(); as item) {
   <article>
     <div>
-      <img [src]="item.imageUrl" alt="" width="828" height="462">
+      <img [src]="item.imageUrl" alt="" width="828" height="462" />
       <h2>About this event</h2>
-      <p>{{item.description}}</p>
+      <p>{{ item.description }}</p>
     </div>
     <section>
-      <span class="category" [attr.data-category]="item.category">{{item.category}}</span>
-      <h1>{{item.title}}</h1>
-      <p>Hosted by <b>{{item.host}}</b></p>
+      <span class="category" [attr.data-category]="item.category">{{ item.category }}</span>
+      <h1>{{ item.title }}</h1>
+      <p>
+        Hosted by <b>{{ item.host }}</b>
+      </p>
       <ul>
-        <li><svg lucideCalendarDays></svg><time [attr.datetime]="item.date">{{item.date | date:'EEEE, MMMM d, y'}}<br>{{item.date | date:'h:mm a'}} · Tunis time</time></li>
-        <li><svg lucideMapPin></svg>{{item.place}}</li>
-        <li><svg lucideTicket></svg>
-          @if(item.price === 0) {Free admission} @else { {{item.price | currency:'TND':'':'1.0-3'}} TND per person }
+        <li>
+          <svg lucideCalendarDays></svg
+          ><time [attr.datetime]="item.date"
+            >{{ item.date | date: 'EEEE, MMMM d, y' }}<br />{{ item.date | date: 'h:mm a' }} · Tunis
+            time</time
+          >
+        </li>
+        <li><svg lucideMapPin></svg>{{ item.place }}</li>
+        <li>
+          <svg lucideTicket></svg>
+          @if (item.price === 0) {
+            Free admission
+          } @else {
+            {{ item.price | currency: 'TND' : '' : '1.0-3' }} TND per person
+          }
         </li>
       </ul>
-      <button class="primary" [class.active]="favorites.has(item.id)" [attr.aria-pressed]="favorites.has(item.id)" (click)="favorites.toggle(item.id)">
-        <svg lucideHeart></svg> {{favorites.has(item.id) ? 'Remove from favorites' : 'Add to favorites'}}
+      <button
+        class="primary"
+        [class.active]="favorites.has(item.id)"
+        [attr.aria-pressed]="favorites.has(item.id)"
+        (click)="favorites.toggle(item.id)"
+      >
+        <svg lucideHeart></svg>
+        {{ favorites.has(item.id) ? 'Remove from favorites' : 'Add to favorites' }}
       </button>
     </section>
   </article>
 } @else {
-  <div class="message"><h1>Event <em>not found.</em></h1><p>This event is unavailable. Check the link or browse the catalog.</p>
+  <div class="message">
+    <h1>Event <em>not found.</em></h1>
+    <p>This event is unavailable. Check the link or browse the catalog.</p>
     <a class="primary" routerLink="/events">Explore events</a>
   </div>
 }

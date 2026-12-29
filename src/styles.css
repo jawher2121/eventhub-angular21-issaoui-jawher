@@ -1,40 +1,161 @@
 @font-face {
   font-family: Jakarta;
-  src: url('@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+  src: url('@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2')
+    format('woff2');
   font-weight: 200 800;
   font-display: swap;
 }
 @font-face {
   font-family: Instrument;
-  src: url('@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2') format('woff2');
+  src: url('@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2')
+    format('woff2');
   font-style: italic;
   font-display: swap;
 }
-:root {--ink:#191723;--purple:#6439ee;--lilac:#f3efff;--line:#e3e1e9;--muted:#656272}
-* {box-sizing:border-box}
-body {margin:0; background:#fdfcfa; font:500 16px/1.5 Jakarta,sans-serif; color:var(--ink)}
-h1,h2,h3,p {margin:0}
-h1,h2,h3 {line-height:1.15;letter-spacing:-.045em}
-em {font:italic 400 1.16em/.95 Instrument,serif;letter-spacing:-.025em;color:var(--purple)}
-a {text-decoration:none;color:inherit}
-button,input,select {font:inherit;color:inherit;border:0;background:none;padding:0}
-button,select {cursor:pointer}
-img {display:block;max-width:100%}
-svg {width:19px;height:19px;flex-shrink:0;vertical-align:middle}
-:focus-visible {outline:3px solid #805bff;outline-offset:4px}
-.container {width:min(1200px,90%);margin-inline:auto}
-.primary,.back {display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:15px}
-.primary {border-radius:40px;color:white;background:var(--purple);padding:14px 24px}
-.primary:hover {background:#5023d7}
-.back {color:var(--muted);margin:30px 0}
-.back:hover {color:var(--purple)}
-.message {display:grid;justify-items:center;text-align:center;gap:16px;padding:80px 12px}
-.message h1 {font-size:clamp(38px,5vw,70px)}
-.message p {color:var(--muted);margin-bottom:10px}
-@media(max-width:650px){.container{width:92%}}
-@media(prefers-reduced-motion:reduce){* {transition:none!important;animation:none!important}}
-.category {display:inline-block;font-size:12px;font-weight:700;background:#eee8ff;color:#6432c6;border-radius:30px;padding:4px 11px}
-.category[data-category=Workshop] {background:#fff0d9;color:#9c4b03}
-.category[data-category=Sport] {background:#e1efff;color:#1456b4}
-.category[data-category=Competition] {background:#ffe6ef;color:#a92255}
-.category[data-category=Talk] {background:#def7ee;color:#006856}
+:root {
+  --ink: #191723;
+  --purple: #6439ee;
+  --lilac: #f3efff;
+  --line: #e3e1e9;
+  --muted: #656272;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #fdfcfa;
+  font:
+    500 16px/1.5 Jakarta,
+    sans-serif;
+  color: var(--ink);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+em {
+  font:
+    italic 400 1.16em/0.95 Instrument,
+    serif;
+  letter-spacing: -0.025em;
+  color: var(--purple);
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+button,
+select {
+  cursor: pointer;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+:focus-visible {
+  outline: 3px solid #805bff;
+  outline-offset: 4px;
+}
+.container {
+  width: min(1200px, 90%);
+  margin-inline: auto;
+}
+.primary,
+.back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.primary {
+  border-radius: 40px;
+  color: white;
+  background: var(--purple);
+  padding: 14px 24px;
+}
+.primary:hover {
+  background: #5023d7;
+}
+.back {
+  color: var(--muted);
+  margin: 30px 0;
+}
+.back:hover {
+  color: var(--purple);
+}
+.message {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 16px;
+  padding: 80px 12px;
+}
+.message h1 {
+  font-size: clamp(38px, 5vw, 70px);
+}
+.message p {
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+@media (max-width: 650px) {
+  .container {
+    width: 92%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.category {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  background: #eee8ff;
+  color: #6432c6;
+  border-radius: 30px;
+  padding: 4px 11px;
+}
+.category[data-category='Workshop'] {
+  background: #fff0d9;
+  color: #9c4b03;
+}
+.category[data-category='Sport'] {
+  background: #e1efff;
+  color: #1456b4;
+}
+.category[data-category='Competition'] {
+  background: #ffe6ef;
+  color: #a92255;
+}
+.category[data-category='Talk'] {
+  background: #def7ee;
+  color: #006856;
+}

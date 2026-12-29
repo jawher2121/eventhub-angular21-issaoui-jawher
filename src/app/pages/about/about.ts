@@ -3,9 +3,9 @@ import { RouterLink } from '@angular/router';
 import { LucideArrowRight } from '@lucide/angular';
 
 @Component({
-  selector:'app-about',
-  imports:[RouterLink,LucideArrowRight],
-  templateUrl:'./about.html',
-  styleUrl:'./about.css'
+  selector: 'app-about',
+  imports: [RouterLink, LucideArrowRight],
+  templateUrl: './about.html',
+  styleUrl: './about.css',
 })
 export class About {}

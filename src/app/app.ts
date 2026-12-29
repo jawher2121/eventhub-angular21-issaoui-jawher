@@ -6,7 +6,10 @@ import { Header } from './components/header/header';
   selector: 'app-root',
   imports: [RouterOutlet, Header],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
-export class App { backToTop() { window.scrollTo(0,0); } }
-
+export class App {
+  backToTop() {
+    window.scrollTo(0, 0);
+  }
+}
